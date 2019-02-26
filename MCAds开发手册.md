@@ -15,7 +15,7 @@ pod 'MCAds'
         NSData *data = [NSData dataWithContentsOfFile:path];
         NSError *error;
         NSDictionary *dictionary = [NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingMutableContainers error:&error];
-        NSDictionary *dealDict = @{DATA_SUCCESS: @(error ? NO : YES), DATA_DICT: dictionary};
+        NSDictionary *dealDict = @{MC_DATA_SUCCESS: @(error ? NO : YES), MC_DATA_DICT: dictionary};
         return dealDict;
     };
 
@@ -25,7 +25,7 @@ pod 'MCAds'
         NSData *data = [NSData dataWithContentsOfFile:path];
         NSError *error;
         NSDictionary *dictionary = [NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingMutableContainers error:&error];
-        NSDictionary *dealDict = @{DATA_SUCCESS: @(error ? NO : YES), DATA_DICT: dictionary};
+        NSDictionary *dealDict = @{MC_DATA_SUCCESS: @(error ? NO : YES), MC_DATA_DICT: dictionary};
         return dealDict;
     };
 
@@ -34,14 +34,14 @@ pod 'MCAds'
         NSData *data = [NSData dataWithContentsOfFile:path];
         NSError *error;
         NSDictionary *dictionary = [NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingMutableContainers error:&error];
-        NSDictionary *dealDict = @{DATA_SUCCESS: @(error ? NO : YES), DATA_DICT: dictionary};
+        NSDictionary *dealDict = @{MC_DATA_SUCCESS: @(error ? NO : YES), MC_DATA_DICT: dictionary};
         return dealDict;
     };
 ```
 
 ### 2. 样式部分
 ```objc
-//----------------Color------------------------------------//
+    //----------------Color------------------------------------//
 //    [MCAdsManager share].colorConfig.colorI = ...
 //    [MCAdsManager share].colorConfig.color... = ...
     //-----------------Font-------------------------//
@@ -114,4 +114,3 @@ pod 'MCAds'
 ```objc
     self.dataList = [self.adDecorate wrapAdsWithList:self.dataList adJoint:[MCAdJointDto createDto:dictionary[kAdJointKey]]];
 ```
-
