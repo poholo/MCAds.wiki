@@ -56,6 +56,12 @@ pod 'MCAds'
     [[MCAdsManager share] loadConfig];
 ```
 
+```objc
+    dispatch_async(dispatch_get_global_queue(0, 0), ^{
+        [[MCAdsManager share] loadNextConfig];
+    });
+```
+
 ## III 接入广告
 ### 1.开屏
 ```objc
